@@ -1,1 +1,186 @@
 
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Csak Neked ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff4d6d,#ff758f,#ff99ac,#ffc2d1);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+text-align:center;
+color:white;
+z-index:10;
+}
+
+h1{
+font-size:55px;
+margin-bottom:35px;
+text-shadow:2px 2px 8px rgba(0,0,0,.3);
+}
+
+button{
+padding:18px 45px;
+margin:12px;
+font-size:24px;
+font-weight:bold;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:white;
+color:#ff2d55;
+transition:.3s;
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.hidden{
+display:none;
+}
+
+#answer h2{
+font-size:58px;
+margin-bottom:30px;
+animation:fade 2s;
+text-shadow:2px 2px 10px rgba(0,0,0,.3);
+}
+
+.heartBox{
+position:relative;
+display:inline-block;
+animation:beat 1s infinite;
+}
+
+.bigHeart{
+font-size:240px;
+}
+
+.letter{
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+font-size:90px;
+font-weight:bold;
+color:white;
+}
+
+@keyframes beat{
+0%{transform:scale(1);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.floating{
+position:absolute;
+bottom:-50px;
+animation:rise linear infinite;
+opacity:.8;
+}
+
+@keyframes rise{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+15%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="question">
+<h1>❤️ Szeretsz engem? ❤️</h1>
+
+<button onclick="showLove()">Igen ❤️</button>
+<button onclick="showLove()">Igen ❤️</button>
+
+</div>
+
+<div class="container hidden" id="answer">
+
+<h2>Én is szeretlek Édesem! ❤️</h2>
+
+<div class="heartBox">
+<div class="bigHeart">❤️</div>
+<div class="letter">L</div>
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function showLove(){
+
+document.getElementById("question").classList.add("hidden");
+document.getElementById("answer").classList.remove("hidden");
+
+document.getElementById("music").play().catch(()=>{});
+
+for(let i=0;i<120;i++){
+
+let h=document.createElement("div");
+
+h.className="floating";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(15+Math.random()*40)+"px";
+
+h.style.animationDuration=(5+Math.random()*8)+"s";
+
+document.body.appendChild(h);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
